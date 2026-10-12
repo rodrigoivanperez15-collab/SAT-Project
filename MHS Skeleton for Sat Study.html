@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apex SAT Math</title>
+<style>
+:root{--g:#4CBB17;--gd:#2f8a0c;--gl:#eaf8e1;--b:#4169E1;--bd:#2c4bb3;--bl:#e8eefc;--ink:#1b2333;--mut:#5b6578;--line:#dfe4ee;--bad:#c2410c;--badl:#fdeee6;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif}
+button{font:inherit;cursor:pointer;color:#000}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:10px 20px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--b);display:flex;align-items:center;gap:8px;cursor:pointer}
+.logo i{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--g) 50%,var(--b) 50%)}
+nav{display:flex;gap:4px;flex:1}
+nav button{border:0;background:none;padding:8px 14px;border-radius:8px;color:var(--mut);font-weight:700}
+nav button.on{color:var(--b);background:var(--bl)}
+.btn{border:2px solid var(--b);background:#fff;color:var(--b);padding:8px 16px;border-radius:999px;font-weight:800}
+.btn:hover{background:var(--bl)}
+.btn.g{background:var(--g);border-color:var(--g);color:#0d2a02}.btn.g:hover{background:var(--gd);color:#fff}
+.btn.b{background:var(--b);color:#fff}.btn.b:hover{background:var(--bd)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:34px;line-height:1.15;margin:0 0 8px}h2{margin:28px 0 12px;font-size:22px}
+.sub{color:var(--mut);max-width:60ch}
+.stats{display:flex;gap:12px;margin:20px 0;flex-wrap:wrap}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px 18px;min-width:130px}
+.stat b{display:block;font-size:26px;color:var(--b)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;text-align:left;display:block;width:100%}
+.card:hover{border-color:var(--g);box-shadow:0 0 0 3px var(--gl)}
+.card h3{margin:0 0 4px;font-size:18px}.card p{margin:0 0 12px;color:var(--mut);font-size:14px}
+.bar{height:8px;background:#eef1f7;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--g)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--mut)}
+.chip.on{background:var(--b);border-color:var(--b);color:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--bl);color:var(--bd)}
+/* practice */
+.prac{display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:start}
+@media(max-width:820px){.prac{grid-template-columns:1fr}}
+.qbox{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.qtop{display:flex;align-items:center;gap:10px;background:var(--bl);padding:10px 16px;border-bottom:2px solid var(--b);flex-wrap:wrap}
+.qtop .num{background:var(--b);color:#fff;font-weight:800;border-radius:6px;padding:2px 12px}
+.sp{flex:1}
+.flag{border:0;background:none;color:var(--mut);font-weight:700}.flag.on{color:var(--bad)}
+.qbody{padding:22px 22px 8px}
+.qtext{font-size:20px;font-family:Georgia,"Times New Roman",serif;margin:0 0 18px}
+.choice{display:flex;gap:10px;align-items:stretch;margin-bottom:10px}
+.opt{flex:1;display:flex;gap:14px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-family:Georgia,serif;font-size:18px}
+.opt{color:#000}.opt .t{color:#000}.card{color:#000}.opt:hover{border-color:var(--b)}
+.opt .l{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 14px system-ui}
+.opt.sel{border-color:var(--b);background:var(--bl)}.opt.sel .l{background:var(--b);border-color:var(--b);color:#fff}
+.opt.ok{border-color:var(--g);background:var(--gl)}.opt.ok .l{background:var(--g);border-color:var(--g);color:#0d2a02}
+.opt.no{border-color:var(--bad);background:var(--badl)}.opt.no .l{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.cut span.t{text-decoration:line-through;opacity:.5}
+.x{flex:none;width:38px;border:1px solid var(--line);background:#fff;border-radius:10px;color:var(--mut);font-weight:800}
+.qfoot{display:flex;gap:10px;padding:14px 22px 20px;flex-wrap:wrap;align-items:center}
+.side{border:1px solid var(--line);border-radius:14px;padding:16px}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.nav button{aspect-ratio:1;border:2px dashed var(--b);background:#fff;border-radius:8px;font-weight:800;color:var(--b);position:relative}
+.nav .done{border-style:solid;background:var(--bl)}
+.nav .good{border:2px solid var(--g);background:var(--gl);color:var(--gd)}
+.nav .bad{border:2px solid var(--bad);background:var(--badl);color:var(--bad)}
+.nav .cur{box-shadow:0 0 0 3px var(--b)}
+.nav .fl::after{content:"⚑";position:absolute;top:-6px;right:-3px;font-size:13px;color:var(--bad)}
+.fb{margin:6px 22px 18px;border-radius:12px;padding:16px 18px}
+.fb.ok{background:var(--gl);border:1px solid var(--g)}.fb.no{background:var(--badl);border:1px solid var(--bad)}
+.fb h3{margin:0 0 6px}
+.vid{aspect-ratio:16/9;border-radius:12px;background:#0f1b3d;color:#fff;display:grid;place-items:center;text-align:center;padding:16px;overflow:hidden}
+.vid iframe,.vid video{width:100%;height:100%;border:0}
+.dz{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:12px}
+.dz ol{margin:6px 0 0 18px;padding:0}
+.ds{display:flex;gap:12px;margin:16px 0}.dn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--b);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}.ds>div{flex:1;min-width:0}.ds p{margin:0 0 6px}
+.ds code{display:block;background:#f3f6fd;border:1px solid var(--line);border-left:4px solid var(--b);border-radius:6px;padding:5px 10px;margin:4px 0;font:14px monospace;color:#000}
+canvas.vis{width:100%;height:210px;display:block;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+.res{background:var(--gl);border-left:4px solid var(--g);padding:6px 10px!important;border-radius:6px;font-weight:700}.ds .btn{padding:4px 14px;font-size:14px}
+.skel{border:2px dashed var(--b);border-radius:10px;padding:10px 14px;color:var(--mut);font-size:13px;background:var(--bl);margin-top:10px}
+/* desmos */
+#dm{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(560px,94vw);height:min(520px,70vh);min-width:300px;min-height:260px;background:#fff;border:2px solid var(--g);border-radius:14px;box-shadow:0 12px 40px rgba(20,30,60,.25);display:none;flex-direction:column;resize:both;overflow:hidden;z-index:20}
+#dm.open{display:flex}
+#dm .h{background:var(--g);color:#0d2a02;font-weight:800;padding:8px 12px;display:flex;gap:10px;align-items:center}
+#dm .h a{color:#0d2a02;font-size:13px}
+#dm .h button{border:0;background:#fff;border-radius:6px;font-weight:800;padding:2px 10px}
+#gex{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px;border-bottom:1px solid var(--line)}
+#gex label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+#gex i{width:12px;height:12px;border-radius:50%;flex:none}
+#gex input{border:0;outline:0;flex:1;min-width:0;font:15px monospace;color:#000;background:#fff;padding:6px 0}
+#gex input.bad{color:var(--bad)}
+#gw{flex:1;position:relative;min-height:0}
+#gc{position:absolute;left:0;top:0;touch-action:none;cursor:grab}
+.gt{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:4px}
+.gt button{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:8px;font-weight:800;color:#000;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;font-size:14px}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:30px;text-align:center;color:var(--mut)}
+</style></head><body>
+<header>
+ <div class="logo" onclick="go('home')"><i></i>Apex SAT Math</div>
+ <nav id="nav"></nav>
+ <button class="btn g" onclick="toggleDesmos()">Open Desmos</button>
+</header>
+<main id="app"></main>
+<aside id="dm" aria-label="Desmos graphing calculator">
+ <div class="h"><span>Graphing calculator</span><span class="sp" style="flex:1"></span>
+ <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener">Open in new tab</a><button onclick="sideDesmos()" title="Opens real Desmos in a window beside this page">Side window</button><button onclick="toggleDesmos()">Close</button></div>
+ <div id="gex"></div>
+ <div id="gw"><canvas id="gc"></canvas><div class="gt"><button onclick="gz(1.3)" aria-label="Zoom in">+</button><button onclick="gz(1/1.3)" aria-label="Zoom out">−</button><button onclick="G.cx=0;G.cy=0;G.s=40;drawG()" aria-label="Reset view">⌂</button></div></div>
+</aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.2/math.min.js"></script>
+<script>
+/* =====================================================================
+   DATA LAYER — replace these two arrays (or the load functions) with your
+   real databases later. Everything else in the app reads only from here.
+   QUESTIONS_DB item: {id, domain, skill, text, choices[], answer(index), explain, desmos[]}
+   VIDEOS_DB item:    {id, questionId, skill, type, title, url}
+     type = output of your AI classifier (e.g. "Desmos walkthrough","Algebraic","Conceptual","Shortcut")
+     url  = YouTube embed URL or an mp4 link. Empty url shows a placeholder.
+   ===================================================================== */
+const DOMAINS=[
+ {id:"alg",name:"Algebra",desc:"Linear equations, systems, inequalities"},
+ {id:"adv",name:"Advanced Math",desc:"Nonlinear functions, exponentials, polynomials"},
+ {id:"ps",name:"Problem-Solving & Data",desc:"Ratios, rates, statistics, probability"},
+ {id:"geo",name:"Geometry & Trig",desc:"Area, volume, circles, trigonometry"}];
+let QUESTIONS_DB=[
+ {id:"q1",domain:"adv",skill:"Integration",text:"Evaluate ∫ x·eˣ dx.",choices:["x·eˣ − eˣ + C","x·eˣ + eˣ + C","eˣ/x + C","x²eˣ/2 + C"],answer:0,explain:"Use integration by parts with u = x and dv = eˣ dx, so du = dx and v = eˣ. Then ∫x eˣ dx = x eˣ − ∫eˣ dx = x eˣ − eˣ + C.",desmos:["Type y = x·e^x − e^x and y = d/dx style check: f(x) = x e^x","Graph g(x) = x e^x − e^x, then type g'(x) (use the derivative notation).","The derivative curve should overlap x e^x."]},
+ {id:"q2",domain:"adv",skill:"Series",text:"Which statement is true about Σ 1/n² from n = 1 to ∞?",choices:["It diverges","It converges (p-series, p = 2)","It converges only for n even","It equals exactly 1"],answer:1,explain:"A p-series Σ 1/nᵖ converges when p > 1. Here p = 2, so the series converges (to π²/6).",desmos:["Type S(k) = sum(n=1,k) 1/n^2 using the Σ template.","Add a table of k = 5, 20, 100 and watch the values level off near 1.645."]},
+ {id:"q3",domain:"geo",skill:"Definite integrals",text:"Evaluate ∫₀^π sin²x dx.",choices:["π","π/2","1","2"],answer:1,explain:"Use sin²x = (1 − cos 2x)/2. Integrate: [x/2 − sin 2x / 4] from 0 to π = π/2.",desmos:["Enter the integral template: ∫ from 0 to π of sin(x)^2 dx.","Desmos returns 1.5708, which is π/2."]},
+ {id:"q4",domain:"alg",skill:"Geometric series",text:"Find Σ (1/2)ⁿ from n = 0 to ∞.",choices:["1","3/2","2","∞"],answer:2,explain:"Geometric series with a = 1 and r = 1/2: sum = a / (1 − r) = 1 / (1/2) = 2.",desmos:["Type sum(n=0,50) (1/2)^n.","The result is ≈ 2."]},
+ {id:"q5",domain:"adv",skill:"Taylor series",text:"What are the first three nonzero terms of the Maclaurin series of eˣ?",choices:["1 + x + x²","1 + x + x²/2","x + x²/2 + x³/6","1 + x/2 + x²/4"],answer:1,explain:"The Maclaurin series is Σ xⁿ/n!, so the first three terms are 1 + x + x²/2.",desmos:["Graph y = e^x and y = 1 + x + x^2/2.","Zoom in near x = 0: the curves hug each other."]},
+ {id:"q6",domain:"ps",skill:"Antiderivatives",text:"Find ∫ 1/(x² + 1) dx.",choices:["ln(x² + 1) + C","arctan(x) + C","1/x + C","x/(x² + 1) + C"],answer:1,explain:"This is a standard form: d/dx[arctan x] = 1/(1 + x²).",desmos:["Graph y = 1/(x^2+1) and y = d/dx arctan(x).","They coincide."]},
+ {id:"q7",domain:"geo",skill:"Volumes of revolution",text:"The region under y = x from x = 0 to 1 is revolved about the x-axis. What is the volume?",choices:["π/3","π/2","π","2π/3"],answer:0,explain:"Disk method: V = π∫₀¹ x² dx = π·(1/3) = π/3.",desmos:["Type π * ∫ from 0 to 1 of x^2 dx.","Desmos gives 1.0472 = π/3."]},
+ {id:"q8",domain:"ps",skill:"Convergence",text:"What is the radius of convergence of Σ xⁿ/n?",choices:["0","1/2","1","∞"],answer:2,explain:"Ratio test: |aₙ₊₁/aₙ| = |x|·n/(n+1) → |x|. The series converges when |x| < 1, so R = 1.",desmos:["Define a(n) = n/(n+1) and look at its limit on a table.","The ratio approaches 1, so R = 1."]}];
+let VIDEOS_DB=[
+ {id:"v1",questionId:"q1",skill:"Integration",type:"Algebraic",title:"Integration by parts, step by step",url:""},
+ {id:"v2",questionId:"q1",skill:"Integration",type:"Desmos walkthrough",title:"Check your antiderivative in Desmos",url:""},
+ {id:"v3",questionId:"q3",skill:"Definite integrals",type:"Conceptual",title:"Why sin² averages to ½",url:""}];
+/* DESMOS GUIDES (visual). Per question id: array of steps.
+   t=what to do, i=what to type, p=plot {f:[exprs in x], v:[centerX,centerY,pxPerUnitX,pxPerUnitY?], d:[dashed flags], c:[colors], shade:{f,a,b}, pts:[[x,y]]}, r=result.
+   Questions without an entry fall back to the plain-text q.desmos list. */
+const B='#4169E1',G2='#4CBB17',O='#e0592a';
+const DV={
+q1:[{t:'Graph the function you are integrating.',i:['f(x) = x*e^x'],p:{f:['x*e^x'],v:[-.5,1,35]}},
+{t:'Type each answer choice that could be an antiderivative as its own expression.',i:['F(x) = x*e^x - e^x','H(x) = x*e^x + e^x'],p:{f:['x*e^x - e^x','x*e^x + e^x'],v:[-.5,1,35]}},
+{t:'Test choice A: its derivative must land exactly on f(x). The dashed curve is the derivative of F.',i:['d/dx F(x)'],p:{f:['x*e^x','x*e^x'],d:[0,1],c:[B,O],v:[-.5,1,35]},r:'The dashed curve sits exactly on f. Choice A is correct.'},
+{t:'Test choice B the same way. Its derivative drifts away from f, so B is out.',p:{f:['x*e^x','x*e^x + 2*e^x'],c:[B,O],v:[-.5,1,35]},r:'Curves that do not match mean the choice is wrong.'}],
+q2:[{t:'Graph the terms 1/n² to see them shrink quickly.',i:['f(x) = 1/x^2'],p:{f:['1/x^2'],v:[3,.5,60,100]}},
+{t:'Build the partial sums with the sum template (type sum), then make a table for k = 1 to 10.',i:['S(k) = sum n=1 to k of 1/n^2'],p:{f:['pi^2/6'],c:[G2],pts:[[1,1],[2,1.25],[3,1.361],[4,1.424],[5,1.464],[6,1.491],[7,1.512],[8,1.527],[9,1.54],[10,1.55]],v:[6,1.35,40,150]}},
+{t:'The dots level off just under the green line, which is π²/6 ≈ 1.645.',r:'Partial sums settle on a number, so the series converges. Answer: B.'}],
+q3:[{t:'Graph the function.',i:['y = sin(x)^2'],p:{f:['sin(x)^2'],v:[1.6,.5,60,110]}},
+{t:'The integral is the shaded area between the curve and the x-axis from 0 to π.',p:{f:['sin(x)^2'],shade:{f:'sin(x)^2',a:0,b:3.14159},v:[1.6,.5,60,110]}},
+{t:'Let Desmos compute it. Type int to get the integral template, then fill in the limits.',i:['∫ from 0 to π of sin(x)^2 dx'],p:{f:['sin(x)^2','.5'],c:[B,O],d:[0,1],v:[1.6,.5,60,110]},r:'Desmos shows 1.5708. The average height is 1/2 over a width of π, so area = π/2. Answer: B.'}],
+q4:[{t:'Plot the terms (1/2)^n for n = 0, 1, 2, ... They halve each time.',i:['a(n) = (1/2)^n'],p:{f:[],pts:[[0,1],[1,.5],[2,.25],[3,.125],[4,.0625],[5,.031],[6,.016],[7,.008]],v:[4,.5,50,150]}},
+{t:'Add up the terms. The partial sums climb toward the green line at y = 2.',i:['sum n=0 to 50 of (1/2)^n'],p:{f:['2'],c:[G2],pts:[[0,1],[1,1.5],[2,1.75],[3,1.875],[4,1.9375],[5,1.969],[6,1.984],[7,1.992]],v:[4,1.5,50,150]},r:'Desmos gives about 2. Check: a/(1 − r) = 1/(1/2) = 2. Answer: C.'}],
+q5:[{t:'Graph e^x (blue). Then add the one-term and two-term polynomial approximations.',i:['y = e^x','y = 1 + x','y = 1 + x + x^2/2'],p:{f:['e^x','1+x','1+x+x^2/2'],c:[B,O,G2],v:[.5,2,60,40]}},
+{t:'Zoom in near x = 0. The green curve (1 + x + x²/2) hugs e^x much more tightly than the orange line.',p:{f:['e^x','1+x','1+x+x^2/2'],c:[B,O,G2],v:[0,1.2,150,120]},r:'More terms means a better fit. Answer: B, 1 + x + x²/2.'}],
+q6:[{t:'Graph the integrand.',i:['f(x) = 1/(x^2+1)'],p:{f:['1/(x^2+1)'],v:[0,.4,50,70]}},
+{t:'Graph arctan(x) and compare its slope to f. Where arctan is steepest, f is tallest.',i:['g(x) = arctan(x)'],p:{f:['1/(x^2+1)','atan(x)'],c:[B,G2],v:[0,.3,50,60]}},
+{t:'Rule out choice A: the derivative of ln(x²+1) is 2x/(x²+1), which is a different curve.',p:{f:['1/(x^2+1)','2*x/(x^2+1)'],c:[B,O],v:[0,.3,50,60]},r:'Only arctan(x) has derivative 1/(x²+1). Answer: B.'}],
+q7:[{t:'Graph the line being revolved. The radius at each x is y = x.',i:['y = x'],p:{f:['x'],v:[.5,.5,150]}},
+{t:'Disk method: area = πr², so integrate x². The shaded area under x² is 1/3.',p:{f:['x','x^2'],c:[B,G2],shade:{f:'x^2',a:0,b:1},v:[.5,.5,150]}},
+{t:'Type the full volume integral.',i:['π * ∫ from 0 to 1 of x^2 dx'],r:'Desmos shows 1.0472, which equals π/3. Answer: A.'}],
+q8:[{t:'Ratio test: compute |a(n+1)/a(n)| without x. Table n = 1 to 10.',i:['r(n) = n/(n+1)'],p:{f:['1'],c:[G2],pts:[[1,.5],[2,.667],[3,.75],[4,.8],[5,.833],[6,.857],[7,.875],[8,.889],[9,.9],[10,.909]],v:[5.5,.7,40,150]}},
+{t:'The ratios approach 1 (green line). The series converges when |x| · 1 < 1.',r:'So |x| < 1 and the radius of convergence is 1. Answer: C.'}]};
+function steps(q){return DV[q.id]||q.vis||q.desmos.map(t=>({t}))}
+function desmosGuide(q){return `<div class='dz'><b>Solve it in Desmos, step by step</b>${steps(q).map((s,k)=>`<div class='ds'><span class='dn'>${k+1}</span><div><p>${esc(s.t)}</p>${(s.i||[]).map(i=>`<code>${esc(i)}</code>`).join('')}${s.p?`<canvas class='vis' data-q='${q.id}' data-s='${k}'></canvas>`:''}${s.r?`<p class='res'>${esc(s.r)}</p>`:''}${s.p&&s.p.f.length?`<button class='btn' onclick="loadCalc('${q.id}',${k})">Try this in the calculator</button>`:''}</div></div>`).join('')}<button class='btn g' onclick='sideDesmos()'>Open real Desmos beside this page</button></div>`}
+function drawVis(){document.querySelectorAll('canvas.vis').forEach(c=>{const s=steps(QUESTIONS_DB.find(q=>q.id===c.dataset.q))[+c.dataset.s];if(s&&s.p)try{plotTo(c,s.p)}catch(e){}})}
+function loadCalc(id,k){const p=steps(QUESTIONS_DB.find(q=>q.id===id))[k].p;G.ex=[...p.f,'','','',''].slice(0,4);G.cx=p.v[0];G.cy=p.v[1];G.s=p.v[2];document.querySelectorAll('#gex input').forEach((el,i)=>el.value=G.ex[i]);comp();$('#dm').classList.add('open');drawG()}
+function plotTo(c,sp){const r=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(!w||!h||!window.math)return;c.width=w*r;c.height=h*r;const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);
+ const [cx,cy,sx,sy0]=sp.v,sy=sy0||sx,X=u=>w/2+(u-cx)*sx,Y=v=>h/2-(v-cy)*sy,nice=(s,m)=>{const raw=m/s,g=Math.pow(10,Math.floor(Math.log10(raw)));return [1,2,5,10].map(k=>k*g).find(v=>v>=raw)},tx=nice(sx,60),ty=nice(sy,40);
+ x.font='11px sans-serif';x.fillStyle='#5b6578';
+ for(let u=Math.ceil((cx-w/2/sx)/tx)*tx;u<=cx+w/2/sx;u+=tx){const z=Math.abs(u)<1e-9;x.strokeStyle=z?'#1b2333':'#e6eaf2';x.lineWidth=z?1.6:1;x.beginPath();x.moveTo(X(u),0);x.lineTo(X(u),h);x.stroke();if(!z)x.fillText(+u.toFixed(4),X(u)+3,Math.min(h-4,Math.max(12,Y(0)+13)))}
+ for(let v=Math.ceil((cy-h/2/sy)/ty)*ty;v<=cy+h/2/sy;v+=ty){const z=Math.abs(v)<1e-9;x.strokeStyle=z?'#1b2333':'#e6eaf2';x.lineWidth=z?1.6:1;x.beginPath();x.moveTo(0,Y(v));x.lineTo(w,Y(v));x.stroke();if(!z)x.fillText(+v.toFixed(4),Math.min(w-34,Math.max(3,X(0)+4)),Y(v)-3)}
+ if(sp.shade){const f=math.compile(sp.shade.f),a=sp.shade.a,b=sp.shade.b;x.beginPath();x.moveTo(X(a),Y(0));for(let i=0;i<=80;i++){const u=a+(b-a)*i/80;x.lineTo(X(u),Y(f.evaluate({x:u})))}x.lineTo(X(b),Y(0));x.closePath();x.fillStyle='rgba(76,187,23,.3)';x.fill()}
+ sp.f.forEach((t,i)=>{const f=math.compile(t),col=(sp.c||GC)[i%4];x.strokeStyle=col;x.lineWidth=2.5;x.setLineDash(sp.d&&sp.d[i]?[7,5]:[]);x.beginPath();let pen=false,py=0;
+  for(let px=0;px<=w;px+=2){let v;try{v=f.evaluate({x:cx+(px-w/2)/sx})}catch(e){v=NaN}if(typeof v!=='number'||!isFinite(v)){pen=false;continue}const q=Y(v);if(pen&&Math.abs(q-py)>h*1.5)pen=false;if(pen)x.lineTo(px,q);else x.moveTo(px,q);pen=true;py=q}x.stroke();
+  x.setLineDash([]);x.fillStyle=col;x.font='bold 12px monospace';x.fillText('y = '+t,8,16+16*i)});
+ (sp.pts||[]).forEach(p=>{x.fillStyle=O;x.beginPath();x.arc(X(p[0]),Y(p[1]),4,0,7);x.fill()})}
+/* ===== TEST QUESTION BANK: generated in the style of the digital SAT Math section (Algebra, Advanced Math, Problem-Solving & Data Analysis, Geometry & Trigonometry; multiple choice + student-produced response). Replace with your real database. ===== */
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function pv(s){const p=s.trim().split('/');return p.length===2?p[0]/p[1]:Number(s)}
+function frIn(v){const q=S.qs[S.i];(S.raw=S.raw||{})[q.id]=v;v=v.trim();if(!v){delete S.ans[q.id]}else{const n=pv(v),a=q.answer,tol=Number.isInteger(a)?1e-6:5e-3;S.ans[q.id]=Math.abs(n-a)<=tol?a:'x:'+v}const b=$('#ckb');if(b)b.disabled=S.ans[q.id]==null}
+function frBox(q,ck){const v=((S.raw&&S.raw[q.id])||'').replace(/'/g,'');return `<div style='margin-bottom:16px'><b>Student-produced response</b><div style='color:#5b6578;font-size:14px'>Type a number, a fraction like 3/4, or a decimal.</div><input value='${esc(v)}' ${ck?'disabled':''} oninput='frIn(this.value)' onkeydown='if(event.keyCode===13)check()' aria-label='Your answer' style='margin-top:8px;font:700 22px Georgia,serif;width:220px;padding:10px 14px;border:2px solid #4169E1;border-radius:12px;color:#000;background:#fff'></div>`}
+QUESTIONS_DB.length=0;
+(function(){
+let sd=2026;const R=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pk=a=>a[ri(0,a.length-1)],gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),
+ fr=(n,d)=>{const g=gcd(n,d);return d/g===1?''+n/g:n/g+'/'+d/g},rd=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return(n===1?'':n)+'π'+(d>1?'/'+d:'')},
+ sh=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a},
+ sg=n=>n<0?'− '+(-n):'+ '+n,pl=n=>n<0?''+n:'+'+n,vw=(cx,cy,rx,ry)=>[cx,cy,250/rx,105/ry],T=(t,i,p,r)=>({t,i:i||[],p:p||null,r:r||''});
+const mc=(d,sk,text,ans,dis,ex,dm,vis)=>{ans=''+ans;const o=[ans];dis.forEach(x=>{x=''+x;if(!o.includes(x))o.push(x)});let g=1;while(o.length<4){const c=''+(Number(ans)+g++);if(!o.includes(c))o.push(c)}o.length=4;sh(o);QUESTIONS_DB.push({id:'s'+(QUESTIONS_DB.length+1),domain:d,skill:sk,text,choices:o,answer:o.indexOf(ans),explain:ex,desmos:dm,vis})};
+const fq=(d,sk,text,ans,ex,dm,vis)=>QUESTIONS_DB.push({id:'s'+(QUESTIONS_DB.length+1),domain:d,skill:sk,text,fr:1,choices:[],answer:ans,explain:ex,desmos:dm,vis});
+/* ---------- Algebra ---------- */
+for(let k=0;k<5;k++){const x0=ri(-6,9),a=ri(2,6),b=ri(-5,8),c=a*(x0+b);
+ fq('alg','Linear equations',`If ${a}(x ${sg(b)}) = ${c}, what is the value of x?`,x0,`Divide both sides by ${a} to get x ${sg(b)} = ${c/a}, then undo the ${b<0?'subtraction':'addition'}: x = ${x0}.`,[`Type y = ${a}(x ${sg(b)}) on one line and y = ${c} on the next.`,`Tap where the graphs meet. The x-coordinate is ${x0}.`],
+ [T('Type each side of the equation as its own line.',[`y = ${a}(x ${sg(b)})`,`y = ${c}`],{f:[`${a}*(x${pl(b)})`,''+c],v:vw(x0,c,Math.abs(x0)+6,Math.max(12,Math.abs(c)+6)),pts:[[x0,c]]}),T('Tap the crossing point; its x-coordinate is the answer.',0,0,`The lines cross at (${x0}, ${c}), so x = ${x0}.`)])}
+for(let k=0;k<5;k++){let p,q,s,t;const x0=ri(-4,7),y0=ri(-4,7);do{p=ri(1,5);q=ri(1,5);s=ri(1,5);t=-ri(1,5)}while(p*t-q*s===0);
+ const r=p*x0+q*y0,u=s*x0+t*y0,ask=pk(['x','y','x + y']),a=ask==='x'?x0:ask==='y'?y0:x0+y0;
+ fq('alg','Systems of equations',`The solution to the system ${p}x + ${q}y = ${r} and ${s}x ${sg(t)}y = ${u} is (x, y). What is the value of ${ask}?`,a,`Eliminate one variable (or graph both lines). The solution is (${x0}, ${y0}), so ${ask} = ${a}.`,['Type both equations exactly as written, one per line.',`Tap the intersection, (${x0}, ${y0}), and read off ${ask}.`],
+ [T('Type both equations as written. Desmos graphs each one as a line.',[`${p}x + ${q}y = ${r}`,`${s}x ${sg(t)}y = ${u}`],{f:[`(${r}-${p}*x)/${q}`,`(${u}-${s}*x)/(${t})`],v:vw(x0,y0,Math.abs(x0)+7,Math.abs(y0)+7),pts:[[x0,y0]]}),T('Tap the crossing point to see its coordinates.',0,0,`Solution (${x0}, ${y0}), so ${ask} = ${a}.`)])}
+for(let k=0;k<4;k++){const F=pk([20,35,45,60]),r=pk([15,25,30,40]),h=ri(2,9),T0=F+r*h;
+ fq('alg','Linear word problems',`A plumber charges a $${F} service fee plus $${r} per hour. If a job cost $${T0} in total, how many hours did it take?`,h,`Set up ${F} + ${r}h = ${T0}. Subtract ${F}: ${r}h = ${T0-F}. Divide by ${r}: h = ${h}.`,[`Type y = ${F} + ${r}x and y = ${T0}.`,`The x-coordinate where they meet is ${h} hours.`],
+ [T('Model the cost with a line, then graph the total cost.',[`y = ${F} + ${r}x`,`y = ${T0}`],{f:[`${F}+${r}*x`,''+T0],v:vw(h,T0,h+4,T0*.6),pts:[[h,T0]]}),T('The intersection gives the number of hours.',0,0,`x = ${h} hours.`)])}
+for(let k=0;k<3;k++){const m=pk([-4,-3,-2,2,3,4,5]),x1=ri(-3,3),d=ri(2,4),y1=ri(-5,5),x2=x1+d,y2=y1+m*d;
+ fq('alg','Slope and intercepts',`A line in the xy-plane passes through the points (${x1}, ${y1}) and (${x2}, ${y2}). What is the slope of the line?`,m,`Slope = (${y2} − ${y1}) / (${x2} − ${x1}) = ${m*d}/${d} = ${m}.`,['Type both points on separate lines.','Slope is rise over run between the two points.'],
+ [T('Type both points. Desmos plots them and you can draw the line through them.',[`(${x1}, ${y1})`,`(${x2}, ${y2})`],{f:[`${y1}+(${m})*(x-(${x1}))`],pts:[[x1,y1],[x2,y2]],v:vw((x1+x2)/2,(y1+y2)/2,6,12)}),T('Slope is rise over run between the points.',0,0,`(${y2} − ${y1}) ÷ (${x2} − ${x1}) = ${m}.`)])}
+for(let k=0;k<3;k++){const a=ri(2,6),b=ri(-8,10),n=ri(2,9),c=a*n+b+ri(0,a-1);
+ fq('alg','Linear inequalities',`What is the greatest integer value of x that satisfies ${a}x ${sg(b)} ≤ ${c}?`,n,`Subtract ${b}: ${a}x ≤ ${c-b}. Divide by ${a}: x ≤ ${fr(c-b,a)}. The greatest integer that works is ${n}.`,[`Type ${a}x ${sg(b)} ≤ ${c}. Desmos shades every x that works.`,`Find the boundary, x = ${fr(c-b,a)}, and take the integer just below it.`])}
+for(let k=0;k<3;k++){const a=ri(2,5),b=ri(2,5),m=ri(2,4),c=ri(3,9),c2=m*c+ri(1,5);
+ fq('alg','Systems: number of solutions',`The system ${a}x + ${b}y = ${c} and kx + ${m*b}y = ${c2} has no solution. What is the value of k?`,m*a,`No solution means the lines are parallel: same slope, different intercepts. The y-coefficient is multiplied by ${m}, so k = ${m}·${a} = ${m*a}.`,['Replace k with a slider: type k = 1 and press the slider button.','Slide k until the two lines never meet.'],
+ [T('Type both equations, using a slider for k.',[`${a}x + ${b}y = ${c}`,`kx + ${m*b}y = ${c2}`,'k = 1']),T(`When k = ${m*a}, the lines are parallel and never cross.`,0,{f:[`(${c}-${a}*x)/${b}`,`(${c2}-${m*a}*x)/${m*b}`],c:[B,O],v:vw(0,c/b,8,8)},`No intersection at k = ${m*a}.`)])}
+/* ---------- Advanced Math ---------- */
+for(let k=0;k<4;k++){const r1=ri(-6,4),r2=ri(r1+1,r1+8),Sm=r1+r2,P=r1*r2,ask=pk(['sum','greater']),a=ask==='sum'?Sm:r2,vy=P-Sm*Sm/4;
+ fq('adv','Quadratics',`What is the ${ask==='sum'?'sum of the solutions':'greater solution'} to x² ${sg(-Sm)}x ${sg(P)} = 0?`,a,`Factor: (x ${sg(-r1)})(x ${sg(-r2)}) = 0, so the solutions are ${r1} and ${r2}. ${ask==='sum'?`Their sum is ${Sm}.`:`The greater one is ${r2}.`}`,['Type the left side as y = x^2 ... Desmos draws the parabola.','The solutions are the x-intercepts: tap the two points where it crosses the x-axis.'],
+ [T('Type the left side as y = ... and Desmos draws the parabola.',[`y = x^2 ${sg(-Sm)}x ${sg(P)}`],{f:[`x^2${pl(-Sm)}*x${pl(P)}`],pts:[[r1,0],[r2,0]],v:vw(Sm/2,vy/2,Math.max(6,r2-r1+2),Math.max(8,Math.abs(vy)+4))}),T('The solutions are the x-intercepts.',0,0,`x = ${r1} and x = ${r2}.`)])}
+for(let k=0;k<3;k++){const a=ri(1,4),h=ri(-5,5),kk=ri(-9,9);
+ mc('adv','Vertex form',`The function f is defined by f(x) = ${a}(x ${sg(-h)})² ${sg(kk)}. What is the minimum value of f?`,kk,[h,-kk,a+kk,-h],`In vertex form a(x − h)² + k with a > 0, the minimum is at the vertex and equals k = ${kk}.`,['Type y = '+a+'(x '+sg(-h)+')^2 '+sg(kk)+'.','Tap the lowest point of the parabola. Its y-coordinate is the minimum.'],
+ [T('Type the function. Desmos draws a parabola opening upward.',[`y = ${a}(x ${sg(-h)})^2 ${sg(kk)}`],{f:[`${a}*(x-(${h}))^2+(${kk})`],pts:[[h,kk]],v:vw(h,kk+3,7,10)}),T('Tap the lowest point (the vertex). Its y-coordinate is the minimum.',0,0,`Vertex (${h}, ${kk}); minimum value ${kk}.`)])}
+for(let k=0;k<3;k++){const P=pk([100,200,300,500]),r=pk([5,8,10,20]),b=(1+r/100).toFixed(2).replace(/0$/,''),v10=P*Math.pow(1+r/100,10);
+ mc('adv','Exponential models',`A bacteria culture starts with ${P} cells and grows by ${r}% each hour. Which function models the number of cells after t hours?`,`f(t) = ${P}(${b})^t`,[`f(t) = ${P}(${r/100})^t`,`f(t) = ${P} + ${r}t`,`f(t) = ${P}(${b}t)`],`Growth of ${r}% per hour multiplies the amount by 1 + ${r/100} = ${b} each hour, so f(t) = ${P}(${b})^t.`,['Type each choice as its own function.',`Check t = 1: the correct one gives ${+(P*(1+r/100)).toFixed(2)}.`],
+ [T('Type the correct model. It starts at the initial amount and curves upward.',[`f(t) = ${P}(${b})^t`],{f:[`${P}*${b}^x`],pts:[[0,P]],v:vw(5,v10/2,6,v10/2+10)}),T('Check t = 1 to confirm each hour multiplies by '+b+'.',['f(1)'],0,`f(1) = ${+(P*(1+r/100)).toFixed(2)}, which is ${r}% more than ${P}.`)])}
+for(let k=0;k<3;k++){const A=ri(2,5),b=ri(2,3),n=ri(3,4);
+ fq('adv','Exponential functions',`If f(x) = ${A}·${b}^x, what is the value of f(${n})?`,A*b**n,`f(${n}) = ${A}·${b}^${n} = ${A}·${b**n} = ${A*b**n}.`,[`Type f(x) = ${A}*${b}^x on one line.`,`Type f(${n}) on the next line. Desmos shows ${A*b**n}.`])}
+for(let k=0;k<3;k++){const n=ri(3,9);
+ mc('adv','Equivalent expressions',`Which expression is equivalent to x² − ${n*n}?`,`(x − ${n})(x + ${n})`,[`(x − ${n})²`,`(x + ${n})²`,`x(x − ${n*n})`],`This is a difference of squares: x² − ${n}² = (x − ${n})(x + ${n}).`,['Graph y = x^2 - '+n*n+' and each answer choice.','The choice whose graph lies exactly on top of it is equivalent.'],
+ [T('Graph the target (blue) and the correct choice (dashed green).',[`y = x^2 - ${n*n}`,`y = (x - ${n})(x + ${n})`],{f:[`x^2-${n*n}`,`(x-${n})*(x+${n})`],d:[0,1],c:[B,G2],v:vw(0,0,8,12)}),T('Graphs that overlap exactly are equivalent.',0,0,'A choice whose graph differs even a little is not equivalent.')])}
+for(let k=0;k<3;k++){const a=ri(1,9),b=ri(2,6),xs=b*b-a;
+ fq('adv','Radical equations',`If √(x + ${a}) = ${b}, what is the value of x?`,xs,`Square both sides: x + ${a} = ${b*b}, so x = ${xs}.`,[`Type y = sqrt(x + ${a}) and y = ${b}.`,`Tap the intersection: x = ${xs}.`],
+ [T('Graph each side of the equation.',[`y = sqrt(x + ${a})`,`y = ${b}`],{f:[`sqrt(x+${a})`,''+b],pts:[[xs,b]],v:vw(xs,b,Math.max(8,b*b),8)}),T('Tap the crossing point; its x-coordinate is the answer.',0,0,`x = ${xs}.`)])}
+for(let k=0;k<3;k++){const p=ri(2,5),q=ri(-6,6),r=ri(-5,5),m=ri(1,4),gm=m*m+r;
+ fq('adv','Function composition',`Let f(x) = ${p}x ${sg(q)} and g(x) = x² ${sg(r)}. What is the value of f(g(${m}))?`,p*gm+q,`g(${m}) = ${m}² ${sg(r)} = ${gm}. Then f(${gm}) = ${p}(${gm}) ${sg(q)} = ${p*gm+q}.`,[`Define f(x) = ${p}x ${sg(q)} and g(x) = x^2 ${sg(r)} on two lines.`,`Type f(g(${m})) on a third line. Desmos shows ${p*gm+q}.`])}
+for(let k=0;k<3;k++){const b=2*ri(1,6),c=b*b/4;
+ fq('adv','Discriminant',`For what positive value of c does x² + ${b}x + c = 0 have exactly one real solution?`,c,`One real solution means the discriminant is zero: ${b}² − 4(1)(c) = 0, so c = ${c}.`,[`Type y = x^2 + ${b}x + c and add a slider for c.`,`Slide c until the parabola just touches the x-axis: c = ${c}.`],
+ [T('Type the parabola with a slider for c.',[`y = x^2 + ${b}x + c`,'c = 1']),T('At the right c, the parabola touches the x-axis at exactly one point.',0,{f:[`x^2+${b}*x+${c}`],pts:[[-b/2,0]],v:vw(-b/2,2,Math.max(6,b),8)},`c = ${c}.`)])}
+/* ---------- Problem-Solving & Data Analysis ---------- */
+for(let k=0;k<3;k++){const A=pk([20,40,80,100,200]),p=pk([10,20,25,30,40,50]),Bv=A*(100+p)/100;
+ fq('ps','Percent change',`The price of an item increased from $${A} to $${Bv}. By what percent did the price increase?`,p,`Percent change = (${Bv} − ${A}) / ${A} × 100 = ${Bv-A}/${A} × 100 = ${p}%.`,[`Type (${Bv} - ${A}) / ${A} * 100.`,`Desmos returns ${p}.`])}
+for(let k=0;k<3;k++){const m=ri(8,20),m2=m+pk([-1,1,2,3]),x=6*m2-5*m;
+ fq('ps','Mean',`The mean of five numbers is ${m}. When a sixth number is included, the mean of all six numbers is ${m2}. What is the sixth number?`,x,`The five numbers total 5 × ${m} = ${5*m}. All six total 6 × ${m2} = ${6*m2}. The sixth number is ${6*m2} − ${5*m} = ${x}.`,[`Type 6*${m2} - 5*${m}.`,'Desmos returns the missing value.'])}
+for(let k=0;k<3;k++){const a=ri(2,6),b=ri(2,6),s=ri(2,5);
+ fq('ps','Ratios and proportions',`A recipe uses ${a} cups of flour for every ${b} batches. A baker makes ${b*s} batches. How many cups of flour are needed?`,a*s,`The scale factor is ${b*s}/${b} = ${s}, so the flour is ${a} × ${s} = ${a*s} cups.`,[`Type ${a} * ${b*s} / ${b}.`,`Desmos returns ${a*s}.`])}
+for(let k=0;k<3;k++){const v=pk([30,48,54,60,66,72,90]),t=pk([10,20,30,40,50]);
+ fq('ps','Rates and units',`A train travels at a constant speed of ${v} miles per hour. How many miles does it travel in ${t} minutes?`,v*t/60,`${t} minutes is ${t}/60 of an hour. Distance = ${v} × ${t}/60 = ${v*t/60} miles.`,[`Type ${v} * ${t} / 60.`,'Desmos returns the distance in miles.'])}
+for(let k=0;k<3;k++){const r=ri(3,9),b=ri(3,9),g=ri(2,8),t=r+b+g;
+ mc('ps','Probability',`A bag contains ${r} red marbles, ${b} blue marbles, and ${g} green marbles. If one marble is chosen at random, what is the probability that it is not red?`,fr(b+g,t),[fr(r,t),fr(b,t),fr(b+g,r)],`There are ${t} marbles in all, and ${b+g} are not red. The probability is ${b+g}/${t}${fr(b+g,t)!==(b+g)+'/'+t?' = '+fr(b+g,t):''}.`,[`Type ${b+g}/${t}. Desmos shows the decimal ${+((b+g)/t).toFixed(3)}.`,'Convert each answer choice to a decimal and match.'])}
+for(let k=0;k<3;k++){const m=ri(2,9),b0=ri(5,40),x=ri(6,20),y=m*x+b0;
+ fq('ps','Scatterplots and models',`A scatterplot of hours studied (x) and test score (y) has a line of best fit y = ${m}x + ${b0}. According to the line, what score is predicted for ${x} hours studied?`,y,`Substitute x = ${x}: y = ${m}(${x}) + ${b0} = ${y}.`,[`Type y = ${m}x + ${b0}.`,`Type (${x}, ${y}) or tap the line at x = ${x} to read the predicted score.`],
+ [T('Type the line of best fit. (With real data, a table and y1 ~ mx1 + b finds this line for you.)',[`y = ${m}x + ${b0}`],{f:[`${m}*x+${b0}`],pts:[[x,y]],v:vw(x/2,y/2,x/2+4,y/2+10)}),T(`Read the point at x = ${x}.`,0,0,`Predicted score: ${y}.`)])}
+for(let k=0;k<2;k++){const m=ri(20,60),w=ri(4,9);
+ mc('ps','Spread of data',`Data set A: ${m-1}, ${m}, ${m}, ${m+1}. Data set B: ${m-w}, ${m}, ${m}, ${m+w}. Both data sets have a mean of ${m}. Which statement is true?`,'Data set B has the greater standard deviation.',['Data set A has the greater standard deviation.','The standard deviations are equal.','The standard deviations cannot be compared without the medians.'],`Standard deviation measures how far values are from the mean. B has values (${m-w} and ${m+w}) farther from ${m} than A does, so its standard deviation is greater.`,['Type A = [..] and B = [..] with the numbers in each set.','Type stdev(A) and stdev(B) to compare.'])}
+for(let k=0;k<2;k++){const a=Array.from({length:7},()=>ri(3,40)),s=[...a].sort((x,y)=>x-y);
+ fq('ps','Median',`What is the median of the data set ${a.join(', ')}?`,s[3],`Order the values: ${s.join(', ')}. The middle (4th) value is ${s[3]}.`,['Type L = [list of numbers].','Type median(L).'])}
+mc('ps','Inference and sampling','A random sample of 400 students from a school of 2,000 was surveyed, and 62% said they prefer a later start time. The margin of error is 4%. Which is the most appropriate conclusion?','The percent of all students at the school who prefer a later start time is likely between 58% and 66%.',['Exactly 62% of all students at the school prefer a later start time.','Between 58% and 66% of the 400 sampled students prefer a later start time.','Most students in the country prefer a later start time.'],'A random sample supports a conclusion about the whole population, within the margin of error: 62% ± 4% gives 58% to 66%.',['Type 62 - 4 and 62 + 4 to find the interval.','Match the interval to the choice about the whole school.']);
+mc('ps','Inference and sampling','In a study, 80 volunteers were randomly assigned to take either a new supplement or a placebo. Those who took the supplement had significantly better sleep scores. Which conclusion is best supported?','The supplement likely caused the improvement in sleep scores among volunteers like those in the study.',['The supplement improves sleep for all people.','The study cannot show anything because volunteers were used.','Sleep improved because the volunteers were randomly selected from all adults.'],'Random assignment supports a cause-and-effect conclusion. Because the participants were volunteers (not a random sample), the result generalizes only to similar people.',['This is a reasoning question, so no calculation is needed.','Ask: was assignment random (cause)? was selection random (generalize)?']);
+/* ---------- Geometry & Trigonometry ---------- */
+for(let k=0;k<4;k++){const [a0,b0,c0]=pk([[3,4,5],[5,12,13],[8,15,17],[6,8,10]]),s=pk([1,2,3]),a=a0*s,b=b0*s,c=c0*s;
+ fq('geo','Right triangles',`In triangle ABC, angle B is a right angle, AB = ${a} and BC = ${b}. What is the length of AC?`,c,`By the Pythagorean theorem, AC² = ${a}² + ${b}² = ${a*a+b*b}, so AC = ${c}.`,[`Type sqrt(${a}^2 + ${b}^2).`,`Desmos returns ${c}.`])}
+for(let k=0;k<4;k++){const r=ri(2,8),h=ri(-5,5),kk=ri(-5,5),eq=`x^2 + y^2 ${sg(-2*h)}x ${sg(-2*kk)}y ${sg(h*h+kk*kk-r*r)} = 0`;
+ fq('geo','Circles',`The equation x² + y² ${sg(-2*h)}x ${sg(-2*kk)}y ${sg(h*h+kk*kk-r*r)} = 0 represents a circle in the xy-plane. What is the radius of the circle?`,r,`Complete the square: (x ${sg(-h)})² + (y ${sg(-kk)})² = ${r*r}. The radius is √${r*r} = ${r}.`,['Type the equation exactly as given. Desmos graphs the circle.','Tap the center and the rightmost point; the horizontal distance is the radius.'],
+ [T('Type the equation as given. Desmos graphs the circle for you.',[eq],{f:[`${kk}+sqrt(${r*r}-(x-(${h}))^2)`,`${kk}-sqrt(${r*r}-(x-(${h}))^2)`],c:[B,B],pts:[[h,kk],[h+r,kk]],v:[h,kk,100/r,100/r]}),T('The distance from the center to any point on the circle is the radius.',0,0,`Center (${h}, ${kk}), radius ${r}.`)])}
+for(let k=0;k<2;k++){const r=ri(2,6),h=ri(2,9);
+ mc('geo','Volume',`A right circular cylinder has a radius of ${r} and a height of ${h}. What is the volume of the cylinder, in cubic units?`,`${r*r*h}π`,[`${r*h}π`,`${2*r*h}π`,`${r*r}π`],`V = πr²h = π(${r})²(${h}) = ${r*r*h}π.`,[`Type pi * ${r}^2 * ${h}.`,`Desmos shows ${(Math.PI*r*r*h).toFixed(2)}; the exact answer is ${r*r*h}π.`])}
+for(let k=0;k<2;k++){const r=ri(2,6),h=3*ri(1,4);
+ mc('geo','Volume',`A right circular cone has a radius of ${r} and a height of ${h}. What is the volume of the cone, in cubic units?`,`${r*r*h/3}π`,[`${r*r*h}π`,`${r*h/3}π`,`${2*r*r*h/3}π`],`V = (1/3)πr²h = (1/3)π(${r})²(${h}) = ${r*r*h/3}π.`,[`Type pi * ${r}^2 * ${h} / 3.`,`Desmos shows ${(Math.PI*r*r*h/3).toFixed(2)}; the exact answer is ${r*r*h/3}π.`])}
+for(let k=0;k<4;k++){const [a,b,c]=pk([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),fn=pk(['cos','tan']);
+ mc('geo','Trigonometry',`In right triangle ABC, the right angle is at C and sin A = ${fr(a,c)}. What is the value of ${fn} A?`,fn==='cos'?fr(b,c):fr(a,b),fn==='cos'?[fr(a,c),fr(a,b),fr(c,b)]:[fr(a,c),fr(b,c),fr(b,a)],`sin A = opposite/hypotenuse, so the sides are ${a} (opposite) and ${c} (hypotenuse), and the other leg is ${b}. ${fn==='cos'?`cos A = adjacent/hypotenuse = ${fr(b,c)}.`:`tan A = opposite/adjacent = ${fr(a,b)}.`}`,[`Type A = arcsin(${a}/${c}) (about ${(Math.asin(a/c)*180/Math.PI).toFixed(2)}° in degree mode).`,`Type ${fn}(A) and compare the decimal ${+(fn==='cos'?b/c:a/b).toFixed(3)} to each choice.`])}
+for(let k=0;k<3;k++){const d=pk([30,45,60,120,135,150,210,225,240,300]);
+ mc('geo','Radians',`An angle measures ${d}°. What is the measure of the angle in radians?`,rd(d,180),[rd(d,360),rd(d,90),rd(180,d)],`Multiply by π/180: ${d}·π/180 = ${rd(d,180)}.`,[`Switch Desmos to radian mode, then type ${d}*pi/180.`,'Type each answer choice as a decimal and match the value.'])}
+for(let k=0;k<3;k++){const a=ri(30,80),b=ri(30,80),c=180-a-b;
+ fq('geo','Triangle angles',`In a triangle, two of the angles measure ${a}° and ${b}°. What is the measure, in degrees, of the third angle?`,c,`The angles in a triangle add to 180°: 180 − ${a} − ${b} = ${c}.`,[`Type 180 - ${a} - ${b}.`,`Desmos returns ${c}.`])}
+for(let k=0;k<3;k++){const a=ri(3,8),s=ri(2,4),c=ri(3,9);
+ fq('geo','Similar triangles',`Triangle ABC is similar to triangle DEF, where AB corresponds to DE. AB = ${a}, DE = ${a*s}, and BC = ${c}. What is the length of EF?`,c*s,`The scale factor from ABC to DEF is ${a*s}/${a} = ${s}. So EF = ${c} × ${s} = ${c*s}.`,[`Type ${c} * (${a*s} / ${a}) to scale BC up.`,`Desmos returns ${c*s}.`])}
+for(let k=0;k<3;k++){const l=ri(6,15),w=ri(3,l-1),P=2*(l+w);
+ fq('geo','Area and perimeter',`A rectangle has a perimeter of ${P} and a length of ${l}. What is the area of the rectangle?`,l*w,`Perimeter = 2(l + w), so l + w = ${P/2} and the width is ${P/2-l}. Area = ${l} × ${P/2-l} = ${l*w}.`,[`Type ${P}/2 - ${l} to get the width.`,`Then type ${l} * (${P}/2 - ${l}) to get the area, ${l*w}.`])}
+VIDEOS_DB=[{id:'v1',questionId:'',skill:'Systems of equations',type:'Desmos walkthrough',title:'Solve any system by graphing it',url:''},{id:'v2',questionId:'',skill:'Systems of equations',type:'Algebraic',title:'Elimination and substitution',url:''},{id:'v3',questionId:'',skill:'Linear equations',type:'Desmos walkthrough',title:'Solve equations as intersections',url:''},{id:'v4',questionId:'',skill:'Quadratics',type:'Conceptual',title:'Why x-intercepts are solutions',url:''},{id:'v5',questionId:'',skill:'Circles',type:'Algebraic',title:'Completing the square for circles',url:''},{id:'v6',questionId:'',skill:'Trigonometry',type:'Conceptual',title:'SOH CAH TOA in 5 minutes',url:''}];
+})();
+async function loadQuestions(){return QUESTIONS_DB}
+async function loadVideos(){return VIDEOS_DB}
+/* Video for a missed question: exact match first, then same skill. */
+function videosFor(q){let v=VIDEOS_DB.filter(x=>x.questionId===q.id);if(!v.length)v=VIDEOS_DB.filter(x=>x.skill===q.skill);return v}
+
+/* ===================== STATE ===================== */
+let S={view:"home",qs:[],i:0,ans:{},checked:{},cut:{},flag:{},vt:{},sec:0,timer:null};
+let H={}; try{H=JSON.parse(localStorage.getItem("apexH")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("apexH",JSON.stringify(H))}catch(e){}}
+const $=s=>document.querySelector(s),L="ABCD";
+const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function go(v){S.view=v;render()}
+function startSession(domain){
+ S.qs=shuf(QUESTIONS_DB.filter(q=>!domain||q.domain===domain)).slice(0,22);
+ if(!S.qs.length)S.qs=QUESTIONS_DB.slice();
+ Object.assign(S,{i:0,ans:{},checked:{},cut:{},flag:{},vt:{},sec:0,view:"practice"});
+ clearInterval(S.timer);S.timer=setInterval(()=>{S.sec++;const t=$("#tm");if(t)t.textContent=fmt(S.sec)},1000);render()}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+
+function check(){const q=S.qs[S.i];if(S.ans[q.id]==null)return;S.checked[q.id]=1;
+ const ok=S.ans[q.id]===q.answer;
+ H[q.id]={attempts:(H[q.id]?.attempts||0)+1,last:ok?"ok":"no",correctEver:ok||H[q.id]?.correctEver};save();render()}
+function finish(){clearInterval(S.timer);S.view="results";render()}
+function toggleDesmos(){$("#dm").classList.toggle("open");drawG()}
+function sideDesmos(){const w=Math.min(620,screen.availWidth/2);if(!window.open("https://www.desmos.com/calculator","desmos",`popup,width=${w},height=${screen.availHeight-80},left=${screen.availWidth-w},top=40`))window.open("https://www.desmos.com/calculator","_blank")}
+/* Built-in graphing calculator (works inside the page, no embed needed) */
+const GC=["#4169E1","#4CBB17","#e0592a","#7a3cc8"];let G={ex:["x^2 - 4","","",""],cx:0,cy:0,s:40,fn:[]};
+function gz(f){G.s=Math.min(800,Math.max(4,G.s*f));drawG()}
+function comp(){G.fn=G.ex.map(t=>{t=t.trim().replace(/^y\s*=/i,"").replace(/\bln\b/g,"log");if(!t)return null;try{const f=math.compile(t);f.evaluate({x:1});return f}catch(e){return "err"}});document.querySelectorAll("#gex input").forEach((el,i)=>el.classList.toggle("bad",G.fn[i]==="err"))}
+function drawG(){const c=$("#gc");if(!c||!window.math)return;const p=c.parentNode,r=window.devicePixelRatio||1,w=p.clientWidth,h=p.clientHeight;if(!w||!h)return;
+ c.width=w*r;c.height=h*r;c.style.width=w+"px";c.style.height=h+"px";const x=c.getContext("2d");x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);
+ const X=u=>w/2+(u-G.cx)*G.s,Y=v=>h/2-(v-G.cy)*G.s,raw=60/G.s,mag=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,5,10].map(m=>m*mag).find(v=>v>=raw);
+ x.font="11px sans-serif";x.fillStyle="#5b6578";
+ for(let u=Math.ceil((G.cx-w/2/G.s)/st)*st;u<=G.cx+w/2/G.s;u+=st){const px=X(u);x.strokeStyle=Math.abs(u)<1e-9?"#1b2333":"#e6eaf2";x.lineWidth=Math.abs(u)<1e-9?1.6:1;x.beginPath();x.moveTo(px,0);x.lineTo(px,h);x.stroke();if(Math.abs(u)>1e-9)x.fillText(+u.toFixed(6),px+3,Math.min(h-4,Math.max(12,Y(0)+13)))}
+ for(let v=Math.ceil((G.cy-h/2/G.s)/st)*st;v<=G.cy+h/2/G.s;v+=st){const py=Y(v);x.strokeStyle=Math.abs(v)<1e-9?"#1b2333":"#e6eaf2";x.lineWidth=Math.abs(v)<1e-9?1.6:1;x.beginPath();x.moveTo(0,py);x.lineTo(w,py);x.stroke();if(Math.abs(v)>1e-9)x.fillText(+v.toFixed(6),Math.min(w-30,Math.max(3,X(0)+4)),py-3)}
+ G.fn.forEach((f,i)=>{if(!f||f==="err")return;x.strokeStyle=GC[i];x.lineWidth=2.5;x.beginPath();let pen=false,py=0;const sc={x:0};
+  for(let px=0;px<=w;px+=2){sc.x=G.cx+(px-w/2)/G.s;let v;try{v=f.evaluate(sc)}catch(e){v=NaN}if(typeof v!=="number"||!isFinite(v)){pen=false;continue}const q=Y(v);if(pen&&Math.abs(q-py)>h*1.5)pen=false;if(pen)x.lineTo(px,q);else x.moveTo(px,q);pen=true;py=q}x.stroke()})}
+(function(){$("#gex").innerHTML=GC.map((c,i)=>`<label><i style="background:${c}"></i><input data-i="${i}" value="${G.ex[i]}" placeholder="${i?"":"Try y = sin(x)"}" aria-label="Expression ${i+1}" autocomplete="off" spellcheck="false"></label>`).join("");
+ const gc=$("#gc");let dr=null;if(window.math)comp();
+ gc.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,cx:G.cx,cy:G.cy};gc.setPointerCapture(e.pointerId)};
+ gc.onpointermove=e=>{if(!dr)return;G.cx=dr.cx-(e.clientX-dr.x)/G.s;G.cy=dr.cy+(e.clientY-dr.y)/G.s;drawG()};
+ gc.onpointerup=()=>dr=null;gc.onwheel=e=>{e.preventDefault();gz(e.deltaY<0?1.15:1/1.15)};
+ $("#gex").oninput=e=>{G.ex[+e.target.dataset.i]=e.target.value;comp();drawG()};
+ new ResizeObserver(drawG).observe($("#gw"))})();
+
+/* ===================== VIEWS ===================== */
+function render(){
+ $("#nav").innerHTML=[["home","Dashboard"],["practice","Practice"],["review","Mistakes"]].map(([k,n])=>`<button class="${S.view===k?"on":""}" onclick="${k==="practice"?"startSession()":"go('"+k+"')"}">${n}</button>`).join("");
+ ({home:home,practice:practice,results:results,review:review})[S.view]();window.scrollTo(0,0);drawVis()}
+
+function home(){
+ const tot=QUESTIONS_DB.length,done=Object.keys(H).length,right=Object.values(H).filter(h=>h.correctEver).length;
+ $("#app").innerHTML=`<h1>Practice SAT Math like it's test day.</h1>
+ <p class="sub">Answer questions, get instant feedback, and when you miss one, watch a short video that shows the solution and how to solve it in Desmos.</p>
+ <div class="stats"><div class="stat"><b>${done}/${tot}</b>attempted</div><div class="stat"><b>${done?Math.round(right/done*100):0}%</b>mastered</div><div class="stat"><b>${Object.values(H).filter(h=>h.last==="no").length}</b>to review</div></div>
+ <button class="btn g" onclick="startSession()">Start mixed practice</button>
+ <h2>Practice by topic</h2><div class="grid">${DOMAINS.map(d=>{const qs=QUESTIONS_DB.filter(q=>q.domain===d.id),n=qs.filter(q=>H[q.id]?.correctEver).length;
+ return `<button class="card" onclick="startSession('${d.id}')"><h3>${d.name}</h3><p>${d.desc}</p><div class="bar"><span style="width:${qs.length?n/qs.length*100:0}%"></span></div><small style="color:var(--mut)">${n} of ${qs.length} mastered</small></button>`}).join("")}</div>
+ <div class="skel"><b>Test content:</b> ${tot} generated practice questions in the style of the digital SAT (22-question sessions, with student-produced responses). Attach your question database in <code>QUESTIONS_DB</code> and videos in <code>VIDEOS_DB</code>.</div>`}
+
+function practice(){
+ const q=S.qs[S.i],sel=S.ans[q.id],ck=S.checked[q.id],ok=sel===q.answer;
+ $("#app").innerHTML=`<div class="prac"><div class="qbox">
+ <div class="qtop"><span class="num">${S.i+1}</span><span class="tag">${DOMAINS.find(d=>d.id===q.domain)?.name}</span><span class="tag" style="background:var(--gl);color:var(--gd)">${esc(q.skill)}</span><span class="sp"></span>
+ <button class="flag ${S.flag[q.id]?"on":""}" onclick="S.flag[S.qs[S.i].id]=!S.flag[S.qs[S.i].id];render()">⚑ ${S.flag[q.id]?"Flagged":"Flag for review"}</button><span id="tm" style="font-weight:800">${fmt(S.sec)}</span></div>
+ <div class="qbody"><p class="qtext">${esc(q.text)}</p>
+ ${q.fr?frBox(q,ck):''}${(q.fr?[]:q.choices).map((c,k)=>{const cut=S.cut[q.id]?.[k];let cls=sel===k?"sel":"";if(ck){if(k===q.answer)cls="ok";else if(sel===k)cls="no"}
+ return `<div class="choice"><button class="opt ${cls} ${cut?"cut":""}" ${ck?"disabled":""} onclick="S.ans[S.qs[S.i].id]=${k};render()"><span class="l">${L[k]}</span><span class="t">${esc(c)}</span></button>${ck?"":`<button class="x" title="Eliminate choice" onclick="(S.cut[S.qs[S.i].id]??={})[${k}]=!S.cut[S.qs[S.i].id][${k}];render()">${cut?"↺":"✕"}</button>`}</div>`}).join("")}</div>
+ ${ck?feedback(q,ok):""}
+ <div class="qfoot"><button class="btn" onclick="S.i--;render()" ${S.i?"":"disabled"}>Back</button><span class="sp" style="flex:1"></span>
+ ${ck?"":`<button class="btn g" id="ckb" onclick="check()" ${sel==null?"disabled":""}>Check answer</button>`}
+ ${S.i<S.qs.length-1?`<button class="btn b" onclick="S.i++;render()">Next</button>`:`<button class="btn b" onclick="finish()">Finish</button>`}</div></div>
+ <div class="side"><b>Question navigator</b><div class="nav">${S.qs.map((x,k)=>{const c=S.checked[x.id]?(S.ans[x.id]===x.answer?"good":"bad"):S.ans[x.id]!=null?"done":"";return `<button class="${c} ${k===S.i?"cur":""} ${S.flag[x.id]?"fl":""}" onclick="S.i=${k};render()">${k+1}</button>`}).join("")}</div>
+ <button class="btn" style="width:100%" onclick="finish()">End session</button><p style="font-size:13px;color:var(--mut)">Tip: use ✕ to cross out choices. Open Desmos any time from the top bar.</p></div></div>`}
+
+function feedback(q,ok){
+ if(ok)return `<div class="fb ok"><h3>Correct</h3>${esc(q.explain)}</div>`;
+ const vids=videosFor(q),types=[...new Set(vids.map(v=>v.type))],t=S.vt[q.id]||"All",shown=vids.filter(v=>t==="All"||v.type===t),v=shown[0];
+ return `<div class="fb no"><h3>Not quite. The answer is ${q.fr?q.answer:L[q.answer]}.</h3>${esc(q.explain)}
+ <h3 style="margin-top:14px">Watch the explanation</h3>
+ ${types.length>1?`<div class="chips">${["All",...types].map(x=>`<button class="chip ${x===t?"on":""}" onclick="S.vt['${q.id}']='${x}';render()">${x}</button>`).join("")}</div>`:""}
+ <div class="vid">${v?(v.url?`<iframe src="${esc(v.url)}" allowfullscreen title="${esc(v.title)}"></iframe>`:`<div><b>▶ ${esc(v.title)}</b><br><small>${esc(v.type)} · video placeholder (no URL attached yet)</small></div>`):`<div><b>No video attached yet</b><br><small>Matches will appear here from VIDEOS_DB</small></div>`}</div>
+ ${desmosGuide(q)}</div>`}
+
+function results(){
+ const n=S.qs.length,c=S.qs.filter(q=>S.ans[q.id]===q.answer).length;
+ $("#app").innerHTML=`<h1>Session complete</h1><div class="stats"><div class="stat"><b>${c}/${n}</b>correct</div><div class="stat"><b>${fmt(S.sec)}</b>time</div><div class="stat"><b>${S.qs.filter(q=>S.flag[q.id]).length}</b>flagged</div></div>
+ <table><tr><th>#</th><th>Skill</th><th>Result</th></tr>${S.qs.map((q,k)=>`<tr><td>${k+1}</td><td>${esc(q.skill)}</td><td style="color:${S.ans[q.id]===q.answer?"var(--gd)":S.ans[q.id]==null?"var(--mut)":"var(--bad)"};font-weight:800">${S.ans[q.id]===q.answer?"Correct":S.ans[q.id]==null?"Skipped":"Missed"}</td></tr>`).join("")}</table>
+ <p><button class="btn g" onclick="startSession()">Practice again</button> <button class="btn" onclick="go('review')">Review mistakes</button></p>`}
+
+function review(){
+ const m=QUESTIONS_DB.filter(q=>H[q.id]?.last==="no");
+ $("#app").innerHTML=`<h1>Mistakes</h1><p class="sub">Questions you last missed, with their explanation videos.</p>`+(m.length?m.map(q=>`<div class="qbox" style="margin:14px 0"><div class="qbody"><span class="tag">${esc(q.skill)}</span><p class="qtext">${esc(q.text)}</p><p><b>Answer:</b> ${q.fr?q.answer:L[q.answer]+'. '+esc(q.choices[q.answer])}</p></div>${feedback(q,false).replace(/<h3>Not quite[^]*?<\/h3>[^<]*/,"")}</div>`).join(""):`<div class="empty">No mistakes yet. Start a practice session and missed questions land here.</div>`)}
+render();
+</script></body></html>
